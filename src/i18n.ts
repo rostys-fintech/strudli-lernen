@@ -30,6 +30,7 @@ const TEXT:Readonly<Record<string,string>>={
   "Повторити:": "Review:",
   "Перенести навчальний прогрес": "Back up your learning progress",
   "Назад": "Back",
+  "Прослухати": "Listen",
   "Обери правильний артикль": "Choose the correct article",
   "Обери правильний переклад": "Choose the correct translation",
   "Спробуй ще раз": "Try again",

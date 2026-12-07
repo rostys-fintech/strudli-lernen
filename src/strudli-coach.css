@@ -1,0 +1,53 @@
+/* Strudli Coach — same warm Strudli palette, type and button shapes as Ask Strudli. */
+.coachProgress{display:grid;gap:9px;padding:12px 14px;border:1px solid #e4c9ad;border-radius:18px;background:#fffaf2}
+.coachProgressHead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;font-size:14px;color:#312522}
+.coachLevel{padding:3px 9px;border-radius:999px;background:#f8ecdf;color:#765f55;font-size:12px;font-weight:800}
+.coachLevel.open{background:#e3f4ea;color:#1f6b43}
+.coachTopics{display:flex;flex-wrap:wrap;gap:6px}
+.coachTopic{position:relative;display:flex;align-items:center;gap:5px;width:68px;height:26px;padding:0 6px;border:1px solid #ebd3b8;border-radius:999px;background:#fff;overflow:hidden}
+.coachTopic.now{border-color:#99233d;box-shadow:0 0 0 2px #99233d22}
+.coachTopic b{position:relative;z-index:1;font-size:14px}
+.coachTopic i{position:absolute;left:0;top:0;bottom:0;background:#f3e3d2}
+.coachTopic i.good{background:#cdebd8}.coachTopic i.mid{background:#fbe3b4}.coachTopic i.low{background:#f6d0d6}
+.coachScene{display:grid;gap:11px;padding:16px;border:1px solid #e4c9ad;border-bottom:5px solid #d9b28b;border-radius:22px;background:#fff}
+.coachReason{margin:0;font-size:13px;font-weight:800;color:#99233d}
+.coachPlace{display:flex;gap:12px;align-items:center}
+.coachPlace>span{display:grid;place-items:center;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#fff1de;font-size:28px}
+.coachPlace small{display:block;font-size:12px;font-weight:800;letter-spacing:.03em;color:#8a6c5d;text-transform:uppercase}
+.coachPlace strong{display:block;font-size:19px;font-weight:900;line-height:1.2;color:#312522}
+.coachBubble{display:flex;gap:10px;align-items:center;padding:12px 12px 12px 15px;border-radius:18px 18px 18px 6px;background:#f8ecdf}
+.coachBubble p{flex:1;margin:0;font-size:17px;font-weight:700;line-height:1.4;color:#362721}
+.coachTask{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:15px;font-weight:700;line-height:1.45;color:#423026}
+.coachTask svg{flex:0 0 auto;margin-top:2px;color:#99233d}
+.coachHintToggle{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #e4c9ad;border-bottom:3px solid #d9b28b;border-radius:999px;background:#fffaf2;color:#5b2a35;font:800 13px/1.2 Rubik,Nunito,sans-serif;cursor:pointer}
+.coachHints{margin:0;padding:10px 12px 10px 28px;border-radius:14px;background:#fffdf8;border:1px dashed #e4c9ad;font-size:14px;line-height:1.6}
+.coachResult{position:relative;display:grid;gap:10px}
+.coachResult--great{border-color:#9fd3b4}.coachResult--retry{border-color:#efb7c1}
+.coachScore{--coach-score:0;position:absolute;top:44px;right:14px;display:grid;place-items:center;align-content:center;width:68px;height:68px;border-radius:50%;background:radial-gradient(closest-side,#fffdf8 78%,transparent 80%),conic-gradient(#99233d calc(var(--coach-score)*1%),#f1dfcc 0)}
+.coachResult--great .coachScore{background:radial-gradient(closest-side,#fffdf8 78%,transparent 80%),conic-gradient(#1f7a4d calc(var(--coach-score)*1%),#f1dfcc 0)}
+.coachScore b{font:900 21px/1 Rubik,Nunito,sans-serif;color:#312522}.coachScore small{font-size:10px;color:#8a6c5d}
+.coachPraise{margin:0;padding-right:80px;font-size:15px;font-weight:800;line-height:1.4;color:#423026}
+.coachLine{position:relative;display:grid;gap:3px;padding:9px 12px;border-radius:13px;background:#f8ecdf}
+.coachLine small{font-size:12px;font-weight:800;color:#765f55}
+.coachLine p{margin:0;font-size:16px;font-weight:800;line-height:1.4;color:#362721}
+.coachBetter{grid-template-columns:1fr auto;align-items:center;background:#e9f5ee}
+.coachBetter small{grid-column:1/-1}
+.coachIssues{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.coachIssues li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:8px 10px;border-left:4px solid #e8aa3d;border-radius:8px;background:#fffaf2;font-size:14px;line-height:1.4}
+.coachIssues s{color:#b3203f;text-decoration-thickness:2px}
+.coachIssues b{color:#1f7a4d}
+.coachIssues span{flex-basis:100%;color:#5b4136}
+.coachTip{display:flex;gap:7px;align-items:flex-start;margin:0;font-size:14px;line-height:1.45;color:#5b4136}
+.coachTip svg{flex:0 0 auto;margin-top:2px;color:#e8aa3d}
+.coachNext{display:flex;gap:8px;margin-top:4px}
+.coachNext .strudliAskGo{flex:1;padding:0 14px}
+.coachRetry{display:flex;gap:6px;width:auto;padding:0 12px;font:800 13px/1.2 Rubik,Nunito,sans-serif}
+@media (max-width:420px){.coachNext{flex-direction:column}.coachRetry{justify-content:center;min-height:46px}.coachScore{position:static;justify-self:end;margin-top:-6px}.coachPraise{padding-right:0}}
+
+.coachParts{display:grid;gap:6px;margin:0;padding:0 84px 0 0;list-style:none}
+.coachParts li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;font-weight:800;color:#5b4136}
+.coachParts li i{display:block;height:8px;border-radius:99px;background:#99233d}.coachParts li i.good{background:#1f7a4d}.coachParts li i.mid{background:#e8aa3d}
+.coachParts li b{font-size:13px;text-align:right}.coachParts li em{grid-column:2/4;font-size:12px;font-style:normal;color:#8a6c5d;font-weight:700}
+.coachTaskNote{display:flex;gap:7px;align-items:flex-start;margin:0;padding:8px 10px;border-radius:10px;background:#fff3dc;font-size:14px;line-height:1.45;color:#5b4136}
+.coachTaskNote svg{flex:0 0 auto;margin-top:2px;color:#99233d}
+@media (max-width:420px){.coachParts{padding-right:0}.coachParts li{grid-template-columns:1fr 1fr 28px}}

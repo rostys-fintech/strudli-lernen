@@ -253,7 +253,7 @@
 .strudliSpotlight:hover{transform:translateY(-2px);box-shadow:0 10px 22px #7b4e2924}
 .strudliSpotlight:focus-visible{outline:3px solid #e8aa3d;outline-offset:3px}
 .strudliSpotlight img{width:92px;height:88px;flex:0 0 92px;border-radius:16px;object-fit:cover}
-.strudliSpotlight--ask img{object-fit:contain;background:#fff1de}
+.strudliSpotlight--ask img,.strudliSpotlight--coach img{object-fit:contain;background:#fff1de}
 .strudliSpotlightBody{display:grid;gap:4px;flex:1;min-width:0}
 .strudliSpotlightBody strong{font-size:19px;font-weight:900;line-height:1.15;color:#312522}
 .strudliSpotlightBody small{font-size:14px;line-height:1.35;color:#5b463e}

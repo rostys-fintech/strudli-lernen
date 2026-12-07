@@ -41,6 +41,11 @@ const guides:Record<string,Help>={
   {uk:"Натисни «Пояснити»: Strudli дасть переклад, ключові слова та граматику.",en:"Tap Explain: Strudli gives the translation, key words and grammar."},
   {uk:"Strudli може помилятися — важливі деталі офіційних листів уточнюй в установі.",en:"Strudli can make mistakes: check important details of official letters with the office."}
  ],example:"Bitte bringen Sie Ihren Ausweis mit."},
+ coach:{title:{uk:"Strudli Coach",en:"Strudli Coach"},steps:[
+  {uk:"Прочитай ситуацію й послухай, що каже людина. За потреби відкрий корисні слова.",en:"Read the situation and listen to what the person says. Open the helpful words if you need them."},
+  {uk:"Напиши свою відповідь німецькою й натисни «Перевірити»: Strudli покаже бали, виправлення та пояснення.",en:"Write your answer in German and tap Check: Strudli shows a score, the fixes and why."},
+  {uk:"Наступну ситуацію Strudli обирає сам — з тем, де тобі ще варто потренуватися.",en:"Strudli picks the next situation for you, from the topics where you need more practice."}
+ ],example:"Ich brauche einen Termin."},
  lesen:{title:{uk:"Історії зі Strudli",en:"Stories with Strudli"},steps:[
   {uk:"Угорі — кіноказки: мальовані сцени, голос оповідача й субтитри. Нижче — короткі історії A0–A1 для читання.",en:"At the top: cinematic tales with painted scenes, a narrator and subtitles. Below: short A0–A1 stories to read."},
   {uk:"Натисни незнайоме слово — відкриється переклад і вимова.",en:"Tap an unfamiliar word for its meaning and pronunciation."},

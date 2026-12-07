@@ -11,6 +11,7 @@ import { chromium } from "playwright";
 process.env.STRUDLI_TEST_MEMORY_STORE = "1"; delete process.env.VERCEL;
 const { default: account } = await import("../../api/account.js");
 const { default: ai } = await import("../../api/strudli-ai.js");
+const { default: coach } = await import("../../api/strudli-coach.js");
 const [distArg, outArg] = process.argv.slice(2);
 const dist = path.resolve(distArg || "dist"), out = path.resolve(outArg || "demo-build");
 const framesDir = path.join(out, "frames"); fs.rmSync(framesDir, { recursive: true, force: true }); fs.mkdirSync(framesDir, { recursive: true });
@@ -24,6 +25,7 @@ const server = http.createServer((req, res) => {
   for (const rule of vercel.headers) if (rx(rule.source).test(url.pathname)) for (const h of rule.headers) res.setHeader(h.key, h.value);
   if (url.pathname === "/api/account") return account(req, res);
   if (url.pathname === "/api/strudli-ai") return ai(req, res);
+  if (url.pathname === "/api/strudli-coach") return coach(req, res);
   let file = path.join(dist, decodeURIComponent(url.pathname));
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
   if (!fs.existsSync(file)) { if (/\.[a-z0-9]{2,6}$/i.test(url.pathname)) { res.statusCode = 404; return res.end(); } file = path.join(dist, "index.html"); }
@@ -120,6 +122,20 @@ const scenes = {
     await wait(900);
     await page.locator(".strudliTold").first().evaluate((e) => e.scrollIntoView({ behavior: "smooth", block: "start" })).catch(() => {});
     await wait(4200);
+  },
+  async coach() {
+    await tap(page.locator(".brandHomeLink")); await wait(900);
+    await tap(page.locator(".strudliSpotlight--coach")); await wait(1500);
+    await tap(page.locator(".coachHintToggle")); await wait(1500);
+    const box = page.locator("#strudli-coach-input"); await box.click();
+    // A realistic A1 answer with two typical mistakes (ein/einen, missing article): the coach shows the fixes.
+    await box.pressSequentially("Guten Tag, ich brauche ein Termin für Anmeldung.", { delay: 34 });
+    await wait(400); await tap(page.locator(".strudliAskGo"));
+    await page.locator(".coachResult").first().waitFor({ timeout: 25000 }).catch(() => {});
+    timeline.coachLive = (await page.locator(".coachResult .coachIssues:not(.coachIssues--plain)").count()) > 0;
+    await wait(900);
+    await page.locator(".coachResult").first().evaluate((e) => e.scrollIntoView({ behavior: "smooth", block: "start" })).catch(() => {});
+    await wait(5200);
   },
   async phrases() {
     await nav(/Audio/); await wait(700);

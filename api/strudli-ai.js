@@ -29,6 +29,7 @@ function pickProvider(req) {
 const PER_IP = [20, 3600];
 const DAILY_CAP = Number(process.env.STRUDLI_AI_DAILY_CAP || 1500);
 const localHits = new Map(); // fallback limiter when no store is configured (per instance)
+const localDay = { day: "", n: 0 };
 
 async function overLimit(ip) {
   const day = new Date().toISOString().slice(0, 10);
@@ -42,7 +43,10 @@ async function overLimit(ip) {
   if (rec.until < now) { rec.n = 0; rec.until = now + PER_IP[1] * 1000; }
   rec.n++; localHits.set(key, rec);
   if (localHits.size > 5000) localHits.clear();
-  return rec.n > PER_IP[0];
+  // Without a shared store the daily budget cap still applies, per instance.
+  if (localDay.day !== day) { localDay.day = day; localDay.n = 0; }
+  localDay.n++;
+  return rec.n > PER_IP[0] || localDay.n > DAILY_CAP;
 }
 export function cleanGerman(text) {
   if (typeof text !== "string") return null;

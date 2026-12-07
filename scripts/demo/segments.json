@@ -109,6 +109,18 @@
    "text": "And for real life: paste a sentence from a letter or a sign, and Strudli explains it in your own language. Here, a line from a typical appointment letter."
   },
   {
+   "id": "coach",
+   "kind": "demo",
+   "chip": "NEW · AI COACH",
+   "title": "Strudli Coach: write it yourself",
+   "bullets": [
+    "Real situations: office, doctor, landlord",
+    "Your own answer, checked by AI",
+    "Fixes explained in your language"
+   ],
+   "text": "New: Strudli Coach. Pick a real situation, like booking an appointment at the citizens' office, and write your own answer in German. Strudli gives a score, shows each fix with the reason in your language, and a natural version. Then it chooses your next situation from the topics where you need more practice."
+  },
+  {
    "id": "phrases",
    "kind": "demo",
    "chip": "REAL LIFE",

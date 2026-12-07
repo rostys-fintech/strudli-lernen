@@ -12,7 +12,7 @@
     "check:audio": "node scripts/check-audio.mjs",
     "check:food": "node scripts/check-food.mjs",
     "check:home": "node scripts/check-home.mjs",
-    "check:all": "npm run check:vocab && npm run check:practice && npm run check:content17 && npm run check:stage16 && npm run check:audio && npm run check:food && npm run check:home && npm run check:sections && npm run check:game && npm run check:flames && npm run check:cards4 && npm run check:choices && npm run check:photos && npm run check:favorites && npm run check:cards && npm run check:ui && npm run check:diagrams && npm run check:diagrams2 && npm run check:situations && npm run check:grammar && npm run check:photo-remediation && npm run check:media-quality && npm run check:calendar && npm run check:strudli && npm run check:theme && npm run check:examples && npm run check:complete && npm run check:reviewed && npm run check:reviewed08b && npm run check:reviewed08c && npm run check:reviewed08d && npm run check:reviewed08e && npm run check:displayed-examples && npm run check:lesen && npm run check:pilot && npm run check:phrase-audio && npm run check:dictionary-sync && npm run check:obst-apfel",
+    "check:all": "npm run check:vocab && npm run check:practice && npm run check:content17 && npm run check:stage16 && npm run check:audio && npm run check:food && npm run check:home && npm run check:sections && npm run check:game && npm run check:flames && npm run check:cards4 && npm run check:choices && npm run check:photos && npm run check:favorites && npm run check:cards && npm run check:ui && npm run check:diagrams && npm run check:diagrams2 && npm run check:situations && npm run check:grammar && npm run check:photo-remediation && npm run check:media-quality && npm run check:calendar && npm run check:strudli && npm run check:theme && npm run check:examples && npm run check:complete && npm run check:reviewed && npm run check:reviewed08b && npm run check:reviewed08c && npm run check:reviewed08d && npm run check:reviewed08e && npm run check:displayed-examples && npm run check:lesen && npm run check:pilot && npm run check:phrase-audio && npm run check:dictionary-sync && npm run check:obst-apfel && npm run check:coach",
     "check:sections": "node scripts/check-sections.mjs",
     "check:game": "node scripts/check-game.mjs",
     "check:choices": "node scripts/check-choices.mjs",
@@ -46,6 +46,7 @@
     "check:content17": "node scripts/check-content-stage17.mjs",
     "check:pilot": "node scripts/check-lesen-cinematic-pilot.mjs",
     "check:phrase-audio": "node scripts/check-phrase-audio.mjs",
+    "check:coach": "node scripts/check-coach.mjs",
     "test:attack": "node scripts/attack-account-api.mjs && node scripts/attack-ai-api.mjs"
   },
   "dependencies": {

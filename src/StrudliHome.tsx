@@ -21,6 +21,7 @@ type Props={
  onSection:(section:LearningSection)=>void;
  onStory:(id:string)=>void;
  onAsk:()=>void;
+ onCoach:()=>void;
 };
 const topicPhotos:Readonly<Record<string,string>>={
  food:"/strudli/topic-food-breakfast.jpg",
@@ -39,7 +40,7 @@ const coverFallbacks:Readonly<Record<string,string>>={
  study:"/photos/custom/batch27-study-633.jpg"
 };
 const topicIcons:Record<string,ReactNode>={food:<Utensils/>,home:<House/>,city:<TramFront/>,services:<ShoppingBag/>,people:<UsersRound/>,health:<Stethoscope/>,nature:<Leaf/>,study:<GraduationCap/>,daily:<Sun/>,language:<MessagesSquare/>};
-export default function StrudliHome({language,sections,onContinue,onMeetStrudli,onWords,onReading,onSentences,onFavorites,onSection,onStory,onAsk}:Props){
+export default function StrudliHome({language,sections,onContinue,onMeetStrudli,onWords,onReading,onSentences,onFavorites,onSection,onStory,onAsk,onCoach}:Props){
  const en=language==="en";
  return <div className="strudliLanding">
   <section className={"strudliLandingHero"+(en?" strudliLandingHero--en":" strudliLandingHero--uk")} aria-label={en?"Welcome to Strudli Lernen":"Ласкаво просимо до Strudli Lernen"}>
@@ -69,6 +70,11 @@ export default function StrudliHome({language,sections,onContinue,onMeetStrudli,
    <button type="button" className="strudliSpotlight strudliSpotlight--ask" onClick={onAsk}>
     <img src="/strudli/strudli-storybook-hero.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
     <span className="strudliSpotlightBody"><span className="strudliSpotlightTag">AI</span><strong>{en?"Ask Strudli":"Запитай Strudli"}</strong><small>{en?"Paste a German sentence from a letter — get it explained in English.":"Встав німецьке речення з листа — Strudli пояснить українською."}</small></span>
+    <ArrowRight size={22} aria-hidden="true"/>
+   </button>
+   <button type="button" className="strudliSpotlight strudliSpotlight--coach" onClick={onCoach}>
+    <img src="/strudli/strudli-storybook-hero.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+    <span className="strudliSpotlightBody"><span className="strudliSpotlightTag">{en?"NEW · AI COACH":"НОВЕ · AI-ТРЕНЕР"}</span><strong>Strudli Coach</strong><small>{en?"Bürgeramt, doctor, landlord: write your answer in German and get it checked.":"Бюргерамт, лікар, орендодавець: напиши відповідь німецькою — Strudli перевірить."}</small></span>
     <ArrowRight size={22} aria-hidden="true"/>
    </button>
   </section>

@@ -1,0 +1,158 @@
+// Strudli Coach: real-life situations in Germany where the learner WRITES the answer.
+// Shared by the app (src/StrudliCoach.tsx) and the AI checker (api/strudli-coach.js), so the server
+// never trusts scenario text sent by a browser. Original content written for Strudli Lernen, A1–A2.
+//
+// keywords: every inner array is one idea the answer should contain; any listed stem counts.
+//           Stems are matched case-insensitively against the start of words (ä/ö/ü/ß are normalised).
+// models:   short, correct sample answers (the first one is shown as "a good answer").
+export const COACH_SCENARIOS = [
+  {
+    id: "buergeramt-termin", category: "office", level: "A1", emoji: "🏛️",
+    place: { uk: "Бюргерамт, телефон", en: "Citizens' office, phone call" },
+    task: { uk: "Скажи, що тобі потрібен термін для реєстрації квартири (Anmeldung).", en: "Say that you need an appointment to register your flat (Anmeldung)." },
+    prompt: "Bürgeramt Mitte, guten Tag. Was kann ich für Sie tun?",
+    keywords: [["termin"], ["anmeld", "wohnung", "melden"]],
+    models: ["Guten Tag, ich brauche einen Termin für die Anmeldung.", "Ich möchte meine Wohnung anmelden. Haben Sie einen Termin?"],
+    hints: [{ de: "der Termin", uk: "призначена зустріч, термін", en: "appointment" }, { de: "die Anmeldung", uk: "реєстрація місця проживання", en: "registration of address" }, { de: "ich brauche", uk: "мені потрібно", en: "I need" }],
+  },
+  {
+    id: "buergeramt-dokumente", category: "office", level: "A2", emoji: "📄",
+    place: { uk: "Бюргерамт, віконце", en: "Citizens' office, counter" },
+    task: { uk: "Запитай, які документи треба принести на реєстрацію.", en: "Ask which documents you need to bring for the registration." },
+    prompt: "Für die Anmeldung brauchen wir ein paar Unterlagen von Ihnen.",
+    keywords: [["welche", "was"], ["dokument", "unterlag", "papier"], ["brauch", "mitbring", "bring"]],
+    models: ["Welche Dokumente muss ich mitbringen?", "Welche Unterlagen brauchen Sie von mir?"],
+    hints: [{ de: "welche", uk: "які", en: "which" }, { de: "die Unterlagen", uk: "документи", en: "documents" }, { de: "mitbringen", uk: "приносити з собою", en: "to bring along" }],
+  },
+  {
+    id: "arzt-termin", category: "health", level: "A1", emoji: "🩺",
+    place: { uk: "Приймальня лікаря", en: "Doctor's reception" },
+    task: { uk: "Скажи, що в тебе болить голова і тобі потрібен прийом сьогодні.", en: "Say that you have a headache and need an appointment today." },
+    prompt: "Praxis Dr. Weber, guten Morgen. Wie kann ich Ihnen helfen?",
+    keywords: [["kopf"], ["schmerz", "weh"], ["heute", "termin", "sofort"]],
+    models: ["Ich habe Kopfschmerzen. Kann ich heute einen Termin bekommen?", "Mir tut der Kopf weh. Haben Sie heute einen Termin frei?"],
+    hints: [{ de: "die Kopfschmerzen", uk: "головний біль", en: "headache" }, { de: "heute", uk: "сьогодні", en: "today" }, { de: "Kann ich … bekommen?", uk: "Чи можу я отримати…?", en: "Can I get …?" }],
+  },
+  {
+    id: "apotheke", category: "health", level: "A1", emoji: "💊",
+    place: { uk: "Аптека", en: "Pharmacy" },
+    task: { uk: "Попроси щось від кашлю.", en: "Ask for something for a cough." },
+    prompt: "Guten Tag! Was darf es sein?",
+    keywords: [["husten"], ["etwas", "mittel", "medikament", "saft", "tablett"]],
+    models: ["Ich hätte gern etwas gegen Husten.", "Haben Sie ein Mittel gegen Husten?"],
+    hints: [{ de: "der Husten", uk: "кашель", en: "cough" }, { de: "etwas gegen …", uk: "щось від…", en: "something for …" }, { de: "Ich hätte gern …", uk: "Я хотів(ла) б…", en: "I would like …" }],
+  },
+  {
+    id: "vermieter-heizung", category: "housing", level: "A2", emoji: "🔧",
+    place: { uk: "Повідомлення орендодавцю", en: "Message to the landlord" },
+    task: { uk: "Напиши, що опалення в квартирі не працює, і попроси когось прислати.", en: "Write that the heating in your flat does not work and ask them to send someone." },
+    prompt: "Hallo, hier ist Herr Schulz, Ihr Vermieter. Gibt es ein Problem?",
+    keywords: [["heizung"], ["funktioniert nicht", "kaputt", "geht nicht", "defekt", "kalt"], ["schick", "komm", "techniker", "handwerker", "repar"]],
+    models: ["Die Heizung funktioniert nicht. Können Sie bitte einen Techniker schicken?", "Unsere Heizung ist kaputt. Kann bitte jemand kommen und sie reparieren?"],
+    hints: [{ de: "die Heizung", uk: "опалення", en: "heating" }, { de: "funktioniert nicht", uk: "не працює", en: "does not work" }, { de: "schicken", uk: "прислати", en: "to send" }],
+  },
+  {
+    id: "nachbar-paket", category: "housing", level: "A1", emoji: "📦",
+    place: { uk: "Біля дверей сусіда", en: "At the neighbour's door" },
+    task: { uk: "Запитай сусіда, чи він отримав твою посилку.", en: "Ask your neighbour whether they took in your parcel." },
+    prompt: "Oh, hallo! Sie wohnen doch im dritten Stock, oder?",
+    keywords: [["paket", "packchen", "sendung"], ["haben", "bekommen", "angenommen", "genommen"]],
+    models: ["Ja. Haben Sie vielleicht mein Paket angenommen?", "Hallo! Haben Sie ein Paket für mich bekommen?"],
+    hints: [{ de: "das Paket", uk: "посилка", en: "parcel" }, { de: "annehmen", uk: "прийняти", en: "to take in" }, { de: "für mich", uk: "для мене", en: "for me" }],
+  },
+  {
+    id: "bahn-ticket", category: "transport", level: "A1", emoji: "🚆",
+    place: { uk: "Каса на вокзалі", en: "Station ticket desk" },
+    task: { uk: "Купи квиток до Мюнхена на сьогодні.", en: "Buy a ticket to Munich for today." },
+    prompt: "Der Nächste, bitte! Wohin möchten Sie fahren?",
+    keywords: [["munchen"], ["fahrkart", "ticket", "karte", "einfach", "hin"], ["heute", "bitte"]],
+    models: ["Eine Fahrkarte nach München, bitte. Für heute.", "Ich möchte heute nach München fahren. Ein Ticket, bitte."],
+    hints: [{ de: "die Fahrkarte", uk: "квиток", en: "ticket" }, { de: "nach München", uk: "до Мюнхена", en: "to Munich" }, { de: "einfach", uk: "в один бік", en: "one-way" }],
+  },
+  {
+    id: "bahn-verspaetung", category: "transport", level: "A2", emoji: "⏱️",
+    place: { uk: "На пероні", en: "On the platform" },
+    task: { uk: "Запитай працівника, чому поїзд запізнюється і з якої колії він відходить.", en: "Ask a staff member why the train is late and which platform it leaves from." },
+    prompt: "Achtung an Gleis 4: Der ICE nach Hamburg hat heute etwa 20 Minuten Verspätung.",
+    keywords: [["warum", "wieso"], ["verspat", "spat"], ["gleis", "wo", "welch"]],
+    models: ["Entschuldigung, warum hat der Zug Verspätung? Und fährt er von Gleis 4?", "Warum ist der Zug so spät? Von welchem Gleis fährt er ab?"],
+    hints: [{ de: "die Verspätung", uk: "запізнення", en: "delay" }, { de: "das Gleis", uk: "колія", en: "platform/track" }, { de: "abfahren", uk: "відправлятися", en: "to depart" }],
+  },
+  {
+    id: "baeckerei", category: "shopping", level: "A1", emoji: "🥨",
+    place: { uk: "Пекарня", en: "Bakery" },
+    task: { uk: "Замов два брецелі й каву з собою.", en: "Order two pretzels and a coffee to go." },
+    prompt: "Hallo! Was hätten Sie gern?",
+    keywords: [["zwei", "2"], ["brezel"], ["kaffee"], ["mitnehmen", "to go", "zum mitnehmen", "bitte"]],
+    models: ["Zwei Brezeln und einen Kaffee zum Mitnehmen, bitte.", "Ich hätte gern zwei Brezeln und einen Kaffee to go."],
+    hints: [{ de: "die Brezel", uk: "брецель", en: "pretzel" }, { de: "zum Mitnehmen", uk: "з собою", en: "to go" }, { de: "einen Kaffee", uk: "одну каву", en: "a coffee" }],
+  },
+  {
+    id: "supermarkt-umtausch", category: "shopping", level: "A2", emoji: "🧾",
+    place: { uk: "Каса в магазині", en: "Shop till" },
+    task: { uk: "Скажи, що хочеш повернути куртку, бо вона завелика. Чек у тебе є.", en: "Say you want to return a jacket because it is too big. You have the receipt." },
+    prompt: "Guten Tag. Kann ich Ihnen helfen?",
+    keywords: [["jacke"], ["zuruckgeb", "umtausch", "tausch", "zuruck"], ["gross", "passt nicht"], ["kassenbon", "bon", "quittung", "beleg"]],
+    models: ["Ich möchte diese Jacke zurückgeben. Sie ist zu groß. Hier ist der Kassenbon.", "Die Jacke passt nicht, sie ist zu groß. Kann ich sie umtauschen? Ich habe den Bon."],
+    hints: [{ de: "zurückgeben", uk: "повернути", en: "to return" }, { de: "zu groß", uk: "завеликий", en: "too big" }, { de: "der Kassenbon", uk: "касовий чек", en: "receipt" }],
+  },
+  {
+    id: "jobcenter-krank", category: "office", level: "A2", emoji: "🗂️",
+    place: { uk: "Лист до Jobcenter", en: "Message to the Jobcenter" },
+    task: { uk: "Повідом, що ти хворієш і не можеш прийти на зустріч у понеділок.", en: "Tell them that you are ill and cannot come to the appointment on Monday." },
+    prompt: "Sie haben am Montag um 10 Uhr einen Termin bei Ihrer Beraterin.",
+    keywords: [["krank"], ["nicht", "absag", "verschieb"], ["montag", "termin"]],
+    models: ["Ich bin krank und kann am Montag leider nicht zum Termin kommen.", "Leider bin ich krank. Ich muss den Termin am Montag absagen."],
+    hints: [{ de: "krank", uk: "хворий", en: "ill" }, { de: "absagen", uk: "скасувати", en: "to cancel" }, { de: "leider", uk: "на жаль", en: "unfortunately" }],
+  },
+  {
+    id: "kita-abholen", category: "social", level: "A2", emoji: "🧸",
+    place: { uk: "Дитячий садок (Kita)", en: "Nursery (Kita)" },
+    task: { uk: "Скажи виховательці, що сьогодні дитину забере твоя сестра о 15:00.", en: "Tell the teacher that your sister will pick up your child today at 3 pm." },
+    prompt: "Guten Morgen! Wer holt Ihr Kind heute ab?",
+    keywords: [["schwester"], ["abhol", "holt", "hol"], ["drei", "15", "uhr"]],
+    models: ["Heute holt meine Schwester mein Kind um 15 Uhr ab.", "Meine Schwester holt mein Kind heute um drei Uhr ab."],
+    hints: [{ de: "abholen", uk: "забирати", en: "to pick up" }, { de: "die Schwester", uk: "сестра", en: "sister" }, { de: "um 15 Uhr", uk: "о 15:00", en: "at 3 pm" }],
+  },
+  {
+    id: "arbeit-vorstellen", category: "work", level: "A1", emoji: "🤝",
+    place: { uk: "Перший день на роботі", en: "First day at work" },
+    task: { uk: "Представся: ім'я, звідки ти і що ти тут новий/нова.", en: "Introduce yourself: your name, where you are from and that you are new here." },
+    prompt: "Hallo, du bist bestimmt die neue Kollegin oder der neue Kollege?",
+    keywords: [["heisse", "ich bin", "mein name", "name ist"], ["komme aus", "aus der", "aus"], ["neu"]],
+    models: ["Ja, ich bin neu hier. Ich heiße Olena und ich komme aus der Ukraine.", "Hallo! Mein Name ist Andrij. Ich komme aus Kyjiw und bin neu im Team."],
+    hints: [{ de: "Ich heiße …", uk: "Мене звати…", en: "My name is …" }, { de: "Ich komme aus …", uk: "Я з…", en: "I come from …" }, { de: "neu hier", uk: "новий/нова тут", en: "new here" }],
+  },
+  {
+    id: "arbeit-urlaub", category: "work", level: "A2", emoji: "🗓️",
+    place: { uk: "Розмова з начальницею", en: "Talking to your manager" },
+    task: { uk: "Попроси вихідний у п'ятницю, бо в тебе термін у Ausländerbehörde.", en: "Ask for Friday off because you have an appointment at the immigration office." },
+    prompt: "Was gibt's? Sie wollten mich sprechen?",
+    keywords: [["freitag"], ["frei", "urlaub", "nicht arbeiten"], ["termin", "behorde", "auslanderbehorde", "amt"]],
+    models: ["Kann ich am Freitag frei haben? Ich habe einen Termin bei der Ausländerbehörde.", "Ich habe am Freitag einen Termin beim Amt. Darf ich an dem Tag frei nehmen?"],
+    hints: [{ de: "frei haben", uk: "мати вихідний", en: "to have a day off" }, { de: "die Ausländerbehörde", uk: "відомство у справах іноземців", en: "immigration office" }, { de: "Darf ich …?", uk: "Чи можна мені…?", en: "May I …?" }],
+  },
+  {
+    id: "problem-hilfe", category: "problems", level: "A1", emoji: "🆘",
+    place: { uk: "На вулиці", en: "In the street" },
+    task: { uk: "Скажи, що ти загубив(ла) гаманець, і запитай, де поліція.", en: "Say that you lost your wallet and ask where the police station is." },
+    prompt: "Alles in Ordnung? Brauchen Sie Hilfe?",
+    keywords: [["portemonnaie", "geldbeutel", "geldborse", "brieftasche"], ["verloren"], ["polizei"], ["wo"]],
+    models: ["Ich habe mein Portemonnaie verloren. Wo ist die Polizei?", "Ja, bitte. Ich habe meine Geldbörse verloren. Wo ist hier die Polizei?"],
+    hints: [{ de: "das Portemonnaie", uk: "гаманець", en: "wallet" }, { de: "verloren", uk: "загубив(ла)", en: "lost" }, { de: "die Polizei", uk: "поліція", en: "police" }],
+  },
+  {
+    id: "smalltalk-wetter", category: "conversation", level: "A1", emoji: "☀️",
+    place: { uk: "На зупинці", en: "At the bus stop" },
+    task: { uk: "Погодься, що сьогодні холодно, і скажи, що чекаєш на автобус.", en: "Agree that it is cold today and say that you are waiting for the bus." },
+    prompt: "Ganz schön kalt heute, oder?",
+    keywords: [["ja", "stimmt", "genau"], ["kalt"], ["wart"], ["bus"]],
+    models: ["Ja, es ist sehr kalt. Ich warte auf den Bus.", "Stimmt, heute ist es kalt! Ich warte schon lange auf den Bus."],
+    hints: [{ de: "kalt", uk: "холодно", en: "cold" }, { de: "warten auf", uk: "чекати на", en: "to wait for" }, { de: "Stimmt!", uk: "Правда!", en: "True!" }],
+  },
+];
+
+export const COACH_IDS = new Set(COACH_SCENARIOS.map((s) => s.id));
+export function coachScenario(id) {
+  return COACH_SCENARIOS.find((s) => s.id === id) || null;
+}

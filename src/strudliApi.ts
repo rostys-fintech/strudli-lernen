@@ -35,6 +35,13 @@ export async function explainGerman(text:string,lang:"uk"|"en"):Promise<{ok:true
  return data.ok&&data.answer?{ok:true,answer:data.answer}:{ok:false,error:data.error||"unavailable"};
 }
 
+export type CoachFeedback={score:number;parts?:{language:number;task:number;polite:number};taskNote?:string;verdict:"great"|"ok"|"retry";understandable:boolean;praise:string;corrected:string;issues:{wrong:string;right:string;why:string}[];better:string;tip:string};
+/** Strudli Coach: the AI tutor checks the learner's own German answer to a real-life situation. */
+export async function coachFeedback(id:string,answer:string,lang:"uk"|"en"):Promise<{ok:true;feedback:CoachFeedback}|{ok:false;error:string}>{
+ const {data}=await post<{ok?:boolean;feedback?:CoachFeedback;error?:string}>("/api/strudli-coach",{id,answer,lang});
+ return data.ok&&data.feedback?{ok:true,feedback:data.feedback}:{ok:false,error:data.error||"unavailable"};
+}
+
 const ERRORS:Record<string,[string,string]>={
  bad_username:["Ім’я: 3–32 символи, латинські літери, цифри, крапка, дефіс або _.","Username: 3–32 characters, Latin letters, digits, dot, dash or _."],
  password_too_short:["Пароль має бути щонайменше 10 символів.","Password must be at least 10 characters."],
