@@ -6,7 +6,7 @@ Production: https://wortwelt-de-ua.vercel.app/ (no sign-up) · Code: `api/strudl
 The learner reads what a person says in a real situation in Germany (A1/A2), writes a German answer, and gets three separate scores — **Grammar & vocabulary**, **Task completion**, **Politeness & naturalness** — plus each real mistake explained in Ukrainian or English and a natural version. The next situation is picked from the weakest topic; A2 unlocks after three good A1 answers. Without AI, an offline check scores task and politeness and says that grammar is not checked.
 
 ## Model actually used
-`gemini-3.5-flash-lite` (Google Gemini free tier) via `api/strudli-coach.js`. In the live tests the backup `gemini-flash-lite-latest` answered 4 of 21 successful requests. The API returns the model name with every answer.
+`gemini-3.5-flash-lite` (Google Gemini free tier) via `api/strudli-coach.js`. In the live tests the backup `gemini-flash-lite-latest` answered 5 of the 39 successful requests across all runs. The API returns the model name with every answer.
 
 ## What changed on 7 Dec 2026 and why
 A first live test (20 requests) showed one conflated number: correct German could get 20–40 points when the answer differed from the situation's task, and the AI explanation did not separate the two. Fix (PR #89, #90): the model returns `language`, `task`, `polite`; the server computes `total = 0.5·language + 0.35·task + 0.15·polite`, "Great" requires `task ≥ 80`, correct German is never listed as a mistake, and a one-line task note explains the mismatch.
